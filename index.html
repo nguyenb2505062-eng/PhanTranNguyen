@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Personal Portfolio</title>
+	<style>
+		:root {
+			--bg: #f6f1e8;
+			--surface: rgba(255, 255, 255, 0.72);
+			--surface-strong: #fffdf9;
+			--text: #1f2933;
+			--muted: #5b6770;
+			--accent: #bd5d38;
+			--accent-dark: #8f3f20;
+			--accent-soft: #f4d4b8;
+			--line: rgba(31, 41, 51, 0.1);
+			--shadow: 0 20px 45px rgba(54, 39, 27, 0.12);
+			--radius-lg: 28px;
+			--radius-md: 18px;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			font-family: Georgia, "Times New Roman", serif;
+			color: var(--text);
+			background:
+				radial-gradient(circle at top left, rgba(189, 93, 56, 0.18), transparent 28%),
+				radial-gradient(circle at bottom right, rgba(78, 114, 95, 0.16), transparent 30%),
+				linear-gradient(135deg, #f8f3ea 0%, #efe5d5 48%, #fdfaf4 100%);
+			min-height: 100vh;
+		}
+
+		body::before,
+		body::after {
+			content: "";
+			position: fixed;
+			inset: auto;
+			z-index: -1;
+			border-radius: 50%;
+			filter: blur(10px);
+			opacity: 0.55;
+		}
+
+		body::before {
+			width: 240px;
+			height: 240px;
+			top: 70px;
+			right: 6%;
+			background: rgba(189, 93, 56, 0.12);
+		}
+
+		body::after {
+			width: 300px;
+			height: 300px;
+			bottom: 40px;
+			left: 4%;
+			background: rgba(82, 122, 104, 0.12);
+		}
+
+		.page {
+			width: min(1180px, calc(100% - 32px));
+			margin: 28px auto;
+			padding: 18px;
+			border: 1px solid rgba(255, 255, 255, 0.45);
+			border-radius: 34px;
+			background: rgba(255, 250, 243, 0.45);
+			backdrop-filter: blur(18px);
+			box-shadow: var(--shadow);
+		}
+
+		.hero {
+			display: grid;
+			grid-template-columns: 1.2fr 0.8fr;
+			gap: 22px;
+			align-items: stretch;
+		}
+
+		.hero-main,
+		.hero-side,
+		.panel {
+			background: var(--surface);
+			border: 1px solid rgba(255, 255, 255, 0.65);
+			border-radius: var(--radius-lg);
+			backdrop-filter: blur(14px);
+		}
+
+		.hero-main {
+			padding: 40px;
+			position: relative;
+			overflow: hidden;
+		}
+
+		.hero-main::after {
+			content: "";
+			position: absolute;
+			inset: auto -90px -110px auto;
+			width: 250px;
+			height: 250px;
+			border-radius: 50%;
+			background: radial-gradient(circle, rgba(189, 93, 56, 0.18), transparent 68%);
+		}
+
+		.eyebrow {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			padding: 8px 14px;
+			border-radius: 999px;
+			background: rgba(255, 255, 255, 0.58);
+			color: var(--accent-dark);
+			font-size: 0.9rem;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+		}
+
+		.hero h1 {
+			margin: 18px 0 10px;
+			font-size: clamp(2.7rem, 5vw, 4.8rem);
+			line-height: 0.95;
+		}
+
+		.hero p {
+			max-width: 58ch;
+			color: var(--muted);
+			font-size: 1.04rem;
+			line-height: 1.8;
+			margin: 0;
+		}
+
+		.hero-badges {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 12px;
+			margin-top: 28px;
+		}
+
+		.hero-badges span,
+		.tag {
+			padding: 10px 14px;
+			border-radius: 999px;
+			background: var(--surface-strong);
+			border: 1px solid rgba(189, 93, 56, 0.12);
+			font-size: 0.95rem;
+		}
+
+		.hero-side {
+			padding: 28px;
+			display: grid;
+			gap: 14px;
+			align-content: start;
+		}
+
+		.info-item {
+			padding: 16px 18px;
+			border-radius: var(--radius-md);
+			background: rgba(255, 255, 255, 0.72);
+			border: 1px solid rgba(31, 41, 51, 0.06);
+		}
+
+		.label {
+			display: block;
+			margin-bottom: 6px;
+			color: var(--muted);
+			font-size: 0.82rem;
+			text-transform: uppercase;
+			letter-spacing: 0.08em;
+		}
+
+		.value {
+			font-size: 1.08rem;
+			line-height: 1.5;
+		}
+
+		.content-grid {
+			display: grid;
+			grid-template-columns: 0.95fr 1.05fr;
+			gap: 22px;
+			margin-top: 22px;
+		}
+
+		.stack {
+			display: grid;
+			gap: 22px;
+		}
+
+		.panel {
+			padding: 28px;
+		}
+
+		h2 {
+			margin: 0 0 18px;
+			font-size: 1.45rem;
+		}
+
+		.section-intro {
+			color: var(--muted);
+			line-height: 1.75;
+			margin-bottom: 20px;
+		}
+
+		.timeline {
+			display: grid;
+			gap: 16px;
+		}
+
+		.timeline-item {
+			position: relative;
+			padding: 18px 18px 18px 24px;
+			border-left: 3px solid var(--accent-soft);
+			background: rgba(255, 255, 255, 0.62);
+			border-radius: 0 16px 16px 0;
+		}
+
+		.timeline-item strong {
+			display: block;
+			font-size: 1.04rem;
+			margin-bottom: 6px;
+		}
+
+		.timeline-item span {
+			display: block;
+			color: var(--muted);
+			margin-bottom: 8px;
+		}
+
+		.chips {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 12px;
+		}
+
+		.achievements {
+			display: grid;
+			gap: 14px;
+		}
+
+		.achievement-card {
+			padding: 18px 20px;
+			border-radius: 18px;
+			background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(244, 212, 184, 0.36));
+			border: 1px solid rgba(189, 93, 56, 0.12);
+		}
+
+		.achievement-card strong {
+			display: block;
+			margin-bottom: 8px;
+		}
+
+		.achievement-card p,
+		.timeline-item p,
+		.education-list p {
+			margin: 0;
+			color: var(--muted);
+			line-height: 1.7;
+		}
+
+		.education-list {
+			display: grid;
+			gap: 14px;
+		}
+
+		.education-entry {
+			padding: 16px 18px;
+			border-radius: 18px;
+			background: rgba(255, 255, 255, 0.7);
+			border: 1px solid var(--line);
+		}
+
+		.education-entry strong {
+			display: block;
+			margin-bottom: 6px;
+		}
+
+		.footer-note {
+			margin-top: 22px;
+			padding: 16px 20px;
+			border-radius: 18px;
+			background: rgba(31, 41, 51, 0.04);
+			color: var(--muted);
+			font-size: 0.95rem;
+		}
+
+		.reveal {
+			opacity: 0;
+			transform: translateY(20px);
+			animation: rise 0.8s ease forwards;
+		}
+
+		.delay-1 { animation-delay: 0.08s; }
+		.delay-2 { animation-delay: 0.16s; }
+		.delay-3 { animation-delay: 0.24s; }
+		.delay-4 { animation-delay: 0.32s; }
+
+		@keyframes rise {
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		@media (max-width: 920px) {
+			.hero,
+			.content-grid {
+				grid-template-columns: 1fr;
+			}
+
+			.hero-main,
+			.hero-side,
+			.panel {
+				padding: 24px;
+			}
+
+			.page {
+				width: min(100% - 18px, 1180px);
+				margin: 10px auto;
+				padding: 10px;
+				border-radius: 24px;
+			}
+		}
+
+		@media (max-width: 600px) {
+			.hero h1 {
+				font-size: 2.4rem;
+			}
+
+			.hero p,
+			.value,
+			.timeline-item p,
+			.achievement-card p,
+			.education-list p {
+				font-size: 0.98rem;
+			}
+		}
+	</style>
+</head>
+<body>
+	<main class="page">
+		<section class="hero">
+			<div class="hero-main reveal">
+				<div class="eyebrow">Personal Portfolio</div>
+				<h1>Phan Tran Nguyen</h1>
+				<p>
+					A motivated learner with a strong interest in technology, software development,
+					and modern digital experiences. This portfolio presents personal background,
+					academic progress, strengths, and milestones in a clean and professional format.
+				</p>
+				<div class="hero-badges">
+					<span>Web Development</span>
+					<span>Programming Fundamentals</span>
+					<span>Creative Problem Solving</span>
+				</div>
+			</div>
+
+			<aside class="hero-side reveal delay-1">
+				<div class="info-item">
+					<span class="label">Full Name</span>
+					<div class="value">Phan Tran Nguyen</div>
+				</div>
+				<div class="info-item">
+					<span class="label">Date of Birth</span>
+					<div class="value">I decide not to say it here</div>
+				</div>
+				<div class="info-item">
+					<span class="label">Address</span>
+					<div class="value">private</div>
+				</div>
+			</aside>
+		</section>
+
+		<section class="content-grid">
+			<div class="stack">
+				<article class="panel reveal delay-2">
+					<h2>Education</h2>
+					<div class="education-list">
+						<div class="education-entry">
+							<strong>Current Academic Journey</strong>
+							<p>
+								Software engineering at Can Tho university
+							</p>
+						</div>
+						<div class="education-entry">
+							<strong>Technical Learning</strong>
+							<p>
+								Building skills through hands-on exercises in HTML, CSS, JavaScript,
+								C, C++, and other programming subjects.
+							</p>
+						</div>
+					</div>
+				</article>
+
+				<article class="panel reveal delay-3">
+					<h2>Area of Expertise</h2>
+					<p class="section-intro">
+						Core strengths developed through coursework and project practice.
+					</p>
+					<div class="chips">
+						<span class="tag">HTML & CSS</span>
+						<span class="tag">JavaScript Basics</span>
+						<span class="tag">C / C++ Programming</span>
+						<span class="tag">Responsive Layout Design</span>
+						<span class="tag">UI Presentation</span>
+						<span class="tag">Analytical Thinking</span>
+					</div>
+				</article>
+
+				<article class="panel reveal delay-4">
+					<h2>Hobbies</h2>
+					<div class="chips">
+						<span class="tag">Coding Practice</span>
+						<span class="tag">Learning New Technologies</span>
+						<span class="tag">Reading Technical Materials</span>
+						<span class="tag">Design Exploration</span>
+						<span class="tag">Problem Solving</span>
+					</div>
+				</article>
+			</div>
+
+			<div class="stack">
+				<article class="panel reveal delay-2">
+					<h2>Experience</h2>
+					<div class="timeline">
+						<div class="timeline-item">
+							<strong>Academic Web Projects</strong>
+							<span>Portfolio pages and front-end practice</span>
+							<p>
+								Designed and built structured web pages using HTML, CSS, and JavaScript,
+								with attention to layout, readability, and responsive behavior.
+							</p>
+						</div>
+						<div class="timeline-item">
+							<strong>Programming Lab Exercises</strong>
+							<span>Practice in core programming subjects</span>
+							<p>
+								Completed hands-on lab tasks in procedural and object-oriented programming,
+								strengthening logical thinking and implementation discipline.
+							</p>
+						</div>
+						<div class="timeline-item">
+							<strong>Team-Based Coursework</strong>
+							<span>Collaboration and project contribution</span>
+							<p>
+								Participated in school assignments that required coordination,
+								documentation, and the delivery of practical technical work.
+							</p>
+						</div>
+					</div>
+				</article>
+
+				<article class="panel reveal delay-3">
+					<h2>Personal Achievements</h2>
+					<div class="achievements">
+						<div class="achievement-card">
+							<strong>Built Multiple Course Projects</strong>
+							<p>
+								Successfully completed a range of academic exercises across web and programming subjects.
+							</p>
+						</div>
+						<div class="achievement-card">
+							<strong>Expanded Technical Foundation</strong>
+							<p>
+								Developed confidence in writing code, organizing project files,
+								and turning assignment requirements into functional results.
+							</p>
+						</div>
+						<div class="achievement-card">
+							<strong>Improved Presentation Skills</strong>
+							<p>
+								Learned to present personal and technical information clearly through structured digital content.
+							</p>
+						</div>
+					</div>
+				</article>
+			</div>
+		</section>
+
+		<div class="footer-note reveal delay-4">
+			All of this was make with the help of ChatGPT, i just give some instruction and small change
+		</div>
+	</main>
+</body>
+</html>
